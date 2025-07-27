@@ -1,6 +1,7 @@
 import torch
 from sklearn.metrics import mean_squared_error
 from collections import defaultdict
+import math
 
 def calculate_precision_recall(user_ratings, k, threshold):
     user_ratings.sort(key=lambda x: x[0], reverse=True)
@@ -13,7 +14,35 @@ def calculate_precision_recall(user_ratings, k, threshold):
     recall = n_rel_and_rec_k / n_rel if n_rel != 0 else 1
     return precision, recall
 
-def test(model, val_loader):
+def calculate_hit_rate(user_ratings, k, threshold):
+    user_ratings.sort(key=lambda x: x[0], reverse=True)
+    for est, true_r in user_ratings[:k]:
+        if true_r >= threshold:
+            return 1
+    return 0
+
+def calculate_ndcg(user_ratings, k, threshold):
+    user_ratings.sort(key=lambda x: x[0], reverse=True)
+    dcg = 0.0
+    idcg = 0.0
+
+    # Calculate DCG
+    for i, (est, true_r) in enumerate(user_ratings[:k]):
+        if true_r >= threshold:
+            dcg += 1 / math.log2(i + 2)  # +2 because index starts from 0
+
+    # Calculate IDCG (ideal DCG)
+    sorted_true = sorted([true_r for _, true_r in user_ratings], reverse=True)
+    ideal_hits = sum(1 for true_r in sorted_true if true_r >= threshold)
+
+    for i in range(min(ideal_hits, k)):
+        idcg += 1 / math.log2(i + 2)
+
+    if idcg == 0:
+        return 0.0
+    return dcg / idcg
+
+def test(model, val_loader, k):
     y_pred = []
     y_true = []
     user_ratings_comparison = defaultdict(list)
@@ -43,18 +72,27 @@ def test(model, val_loader):
 
     user_precisions = dict()
     user_based_recalls = dict()
+    user_hit_rates = dict()
+    user_ndcgs = dict()
 
-    k = 10
     threshold = 3
 
     for user_id, user_ratings in user_ratings_comparison.items():
         precision, recall = calculate_precision_recall(user_ratings, k, threshold)
+        hit_rate = calculate_hit_rate(user_ratings, k, threshold)
+        ndcg = calculate_ndcg(user_ratings, k, threshold)
+
         user_precisions[user_id] = precision
         user_based_recalls[user_id] = recall
+        user_hit_rates[user_id] = hit_rate
+        user_ndcgs[user_id] = ndcg
 
     average_precisions = sum(prec for prec in user_precisions.values()) / len(user_precisions)
     average_recall = sum(rec for rec in user_based_recalls.values()) / len(user_based_recalls)
+    average_hit_rate = sum(user_hit_rates.values()) / len(user_hit_rates)
+    average_ndcg = sum(user_ndcgs.values()) / len(user_ndcgs)
 
     print(f"precision @ {k}: {average_precisions:.4f}")
     print(f"recall @ {k}: {average_recall:.4f}")
-
+    print(f"HR @ {k}: {average_hit_rate:.4f}")
+    print(f"NDCG @ {k}: {average_ndcg:.4f}")

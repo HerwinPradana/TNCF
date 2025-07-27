@@ -3,7 +3,7 @@ import torch.nn as nn
 import torch.optim as optim
 from earlystopping import EarlyStopping
 
-def train(model, test_loader, val_loader, epoch=1, writer=None):
+def train(model, test_loader, val_loader, epoch=1, writer=None, experiment_path=None):
     loss_func = nn.MSELoss()
     optimizer = optim.Adam(model.parameters(), lr=1e-3)
     early_stopping = EarlyStopping(patience=5, delta=0.01)
@@ -70,3 +70,12 @@ def train(model, test_loader, val_loader, epoch=1, writer=None):
         writer.flush()
     print("Finished Training")
 
+    if experiment_path is not None:
+        checkpoint = {
+            'epoch': epoch,
+            'model_state_dict': model.state_dict(),
+            'optimizer_state_dict': optimizer.state_dict(),
+        }
+        checkpoint_path = f"{experiment_path}/checkpoint.pth"
+        torch.save(checkpoint, checkpoint_path)
+        print(f"Checkpoint saved to: {checkpoint_path}")

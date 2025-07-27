@@ -1,4 +1,7 @@
 import argparse
+import numpy as np
+import random
+import torch
 
 import datasets
 import models
@@ -12,14 +15,10 @@ class Config():
         parser.add_argument("--k", type=int, default=10, help="@k for testing (default is 10)")
         parser.add_argument("--seed", type=int, help="seed override")
 
-        args = parser.parse_args()
+        self.args = parser.parse_args()
 
-        self.args = args
-        model = args.model
-        dataset = args.dataset
-        self.k = args.k
-        self.seed = args.seed
-
+        model = self.args.model
+        dataset = self.args.dataset
         self.model = None
         self.dataset = None
         if model == "tncf":
@@ -34,3 +33,13 @@ class Config():
                 self.dataset = datasets.MovieLens1M
             else:
                 self.dataset = datasets.MovieLens100K
+
+        self.k = self.args.k
+        self.seed = self.args.seed if self.args.seed is not None else random.randint(0, 2**32 - 1)
+
+        random.seed(self.seed)
+        np.random.seed(self.seed)
+        torch.manual_seed(self.seed)
+        torch.cuda.manual_seed_all(self.seed)
+        torch.backends.cudnn.deterministic = True
+        torch.backends.cudnn.benchmark = False
