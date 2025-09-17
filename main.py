@@ -17,7 +17,7 @@ device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
 
 config = Config()
 dataset = config.dataset()
-model = config.model(num_users=len(dataset.user_encoder.classes_), num_movies=len(dataset.movie_encoder.classes_), embedding_size=64, hidden_dim=128, dropout_rate=0.1).to(device)
+model = config.model(num_users=len(dataset.user_encoder.classes_), num_movies=len(dataset.movie_encoder.classes_), embedding_size=64).to(device)
 
 # Prepare a tensorboard writer
 experiment = f"runs/{dataset.name}_{model.name}_experiment_"
@@ -35,10 +35,16 @@ dataiter = iter(dataset.train_loader)
 sample_iter = next(dataiter)
 labels = sample_iter["ratings"].to(torch.float32).to(device)
 sample_data = None
-if model.name == "tncf":
-    sample_data = (sample_iter["users"].to(device), sample_iter["movies"].to(device), sample_iter["hods"].to(device), sample_iter["dows"].to(device), sample_iter["doms"].to(device))
-else:
+if model.name == "mf" or model.name == "ncf":
     sample_data = (sample_iter["users"].to(device), sample_iter["movies"].to(device))
+elif model.name == "tncf-hod":
+    sample_data = (sample_iter["users"].to(device), sample_iter["movies"].to(device), sample_iter["hods"].to(device))
+elif model.name == "tncf-dow":
+    sample_data = (sample_iter["users"].to(device), sample_iter["movies"].to(device), sample_iter["dows"].to(device))
+elif model.name == "tncf-dom":
+    sample_data = (sample_iter["users"].to(device), sample_iter["movies"].to(device), sample_iter["doms"].to(device))
+else:
+    sample_data = (sample_iter["users"].to(device), sample_iter["movies"].to(device), sample_iter["hods"].to(device), sample_iter["dows"].to(device), sample_iter["doms"].to(device))
 
 writer.add_graph(model, sample_data)
 writer.flush()

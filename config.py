@@ -21,22 +21,34 @@ class Config():
         dataset = self.args.dataset
         self.model = None
         self.dataset = None
-        if model == "tncf":
-            self.model = models.TNCF
-            if (dataset == "movielens-1m"):
-                self.dataset = datasets.MovieLens1MTemporal
-            elif (dataset == "foursquare-tokyo"):
-                self.dataset = datasets.FoursquareTokyoTemporal
+        if model == "mf" or model == "ncf":
+            if model == "mf":
+                self.model = models.MF
             else:
-                self.dataset = datasets.MovieLens100KTemporal
-        else:
-            self.model = models.NCF
+                self.model = models.NCF
+
             if (dataset == "movielens-1m"):
                 self.dataset = datasets.MovieLens1M
             elif (dataset == "foursquare-tokyo"):
                 self.dataset = datasets.FoursquareTokyo
             else:
                 self.dataset = datasets.MovieLens100K
+        else:
+            if model == "tncf-hod":
+                self.model = models.TNCFHOD
+            elif model == "tncf-dow":
+                self.model = models.TNCFDOW
+            elif model == "tncf-dom":
+                self.model = models.TNCFDOM
+            else:
+                self.model = models.TNCF
+
+            if (dataset == "movielens-1m"):
+                self.dataset = datasets.MovieLens1MTemporal
+            elif (dataset == "foursquare-tokyo"):
+                self.dataset = datasets.FoursquareTokyoTemporal
+            else:
+                self.dataset = datasets.MovieLens100KTemporal
 
         self.k = self.args.k
         self.seed = self.args.seed if self.args.seed is not None else random.randint(0, 2**32 - 1)

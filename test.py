@@ -54,13 +54,22 @@ def test(model, val_loader, k):
             movies = val_data["movies"].to(device)
             ratings = val_data["ratings"].to(device)
             outputs = None
-            if model.name == "tncf":
+            if model.name == "mf" or model.name == "ncf":
+                outputs = model(users, movies)
+            elif model.name == "tncf-hod":
+                hods = val_data["hods"].to(device)
+                outputs = model(users, movies, hods)
+            elif model.name == "tncf-dow":
+                dows = val_data["dows"].to(device)
+                outputs = model(users, movies, dows)
+            elif model.name == "tncf-dom":
+                doms = val_data["doms"].to(device)
+                outputs = model(users, movies, doms)
+            else:
                 hods = val_data["hods"].to(device)
                 dows = val_data["dows"].to(device)
                 doms = val_data["doms"].to(device)
                 outputs = model(users, movies, hods, dows, doms)
-            else:
-                outputs = model(users, movies)
 
             y_pred.extend(outputs.cpu().numpy())
             y_true.extend(ratings.cpu().numpy())

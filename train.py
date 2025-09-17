@@ -19,10 +19,17 @@ def train(model, test_loader, val_loader, epoch=1, writer=None, experiment_path=
             # forward + backward + optimize
             labels = (train_data["ratings"].to(torch.float32).to(device)) # We assume ratings is already 1-dimensional
             outputs = None
-            if model.name == "tncf":
-                outputs = model(train_data["users"].to(device), train_data["movies"].to(device), train_data["hods"].to(device), train_data["dows"].to(device), train_data["doms"].to(device))
-            else:
+            if model.name == "mf" or model.name == "ncf":
                 outputs = model(train_data["users"].to(device), train_data["movies"].to(device))
+            elif model.name == "tncf-hod":
+                outputs = model(train_data["users"].to(device), train_data["movies"].to(device), train_data["hods"].to(device))
+            elif model.name == "tncf-dow":
+                outputs = model(train_data["users"].to(device), train_data["movies"].to(device), train_data["dows"].to(device))
+            elif model.name == "tncf-dom":
+                outputs = model(train_data["users"].to(device), train_data["movies"].to(device), train_data["doms"].to(device))
+            else:
+                outputs = model(train_data["users"].to(device), train_data["movies"].to(device), train_data["hods"].to(device), train_data["dows"].to(device), train_data["doms"].to(device))
+
             # Reshape the model output to match the target"s shape by removing the singleton dimension.
             outputs = outputs.squeeze()
 
@@ -40,10 +47,16 @@ def train(model, test_loader, val_loader, epoch=1, writer=None, experiment_path=
                 for j, val_data in enumerate(val_loader, 0):
                     val_labels = (val_data["ratings"].to(torch.float32).to(device))
                     val_outputs = None
-                    if model.name == "tncf":
-                        val_outputs = model(val_data["users"].to(device), val_data["movies"].to(device), val_data["hods"].to(device), val_data["dows"].to(device), val_data["doms"].to(device))
-                    else:
+                    if model.name == "mf" or model.name == "ncf":
                         val_outputs = model(val_data["users"].to(device), val_data["movies"].to(device))
+                    elif model.name == "tncf-hod":
+                        val_outputs = model(val_data["users"].to(device), val_data["movies"].to(device), val_data["hods"].to(device))
+                    elif model.name == "tncf-dow":
+                        val_outputs = model(val_data["users"].to(device), val_data["movies"].to(device), val_data["dows"].to(device))
+                    elif model.name == "tncf-dom":
+                        val_outputs = model(val_data["users"].to(device), val_data["movies"].to(device), val_data["doms"].to(device))
+                    else:
+                        val_outputs = model(val_data["users"].to(device), val_data["movies"].to(device), val_data["hods"].to(device), val_data["dows"].to(device), val_data["doms"].to(device))
                     val_outputs = val_outputs.squeeze()
 
                     vloss = loss_func(val_outputs, val_labels)
@@ -52,7 +65,7 @@ def train(model, test_loader, val_loader, epoch=1, writer=None, experiment_path=
 
                 avg_loss = running_loss / 1000
                 avg_vloss = running_vloss / len(val_loader)
-                print(f"Epoch: {epoch+1} | Batch: {i+1} | Avg. Loss: {avg_vloss}")
+                #print(f"Epoch: {epoch+1} | Batch: {i+1} | Avg. Loss: {avg_vloss}")
 
                 if writer is not None:
                     writer.add_scalars(
@@ -63,12 +76,13 @@ def train(model, test_loader, val_loader, epoch=1, writer=None, experiment_path=
                 running_loss = 0.0
         early_stopping(avg_vloss, model)
         if early_stopping.early_stop:
-            print("Early stopping")
+            # print("Early stopping")
+            print(f"Epoch: {epoch+1}")
             break
 
     if writer is not None:
         writer.flush()
-    print("Finished Training")
+    # print("Finished Training")
 
     if experiment_path is not None:
         checkpoint = {
