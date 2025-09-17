@@ -197,3 +197,16 @@ NDCG @ 10: 0.9583
 Test duration: 6.661504030227661s
 Execution duration: 2078.6117758750916s
 
+Experiment: runs/movielens-1m-temporal_tncf-hod_experiment_16
+Seed: 1612981622
+Epoch: 13
+Checkpoint saved to: runs/movielens-1m-temporal_tncf-hod_experiment_16/checkpoint.pth
+Train duration: 2393.880709171295s
+RMSE: 0.8190
+precision @ 10: 0.9246
+recall @ 10: 0.7313
+HR @ 10: 0.9911
+NDCG @ 10: 0.9576
+Test duration: 6.844406366348267s
+Execution duration: 2401.869537830353s
+

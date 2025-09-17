@@ -70,7 +70,7 @@ def train(model, test_loader, val_loader, epoch=1, writer=None, experiment_path=
                 if writer is not None:
                     writer.add_scalars(
                         "Training vs Validation Loss",
-                        {"Training" : avg_loss, "Validation" : avg_loss},
+                        {"Training" : avg_loss, "Validation" : avg_vloss},
                         epoch * len(test_loader) + i
                     )
                 running_loss = 0.0

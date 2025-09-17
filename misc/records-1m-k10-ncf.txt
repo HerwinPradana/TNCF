@@ -193,3 +193,16 @@ NDCG @ 10: 0.9573
 Test duration: 4.760024785995483s
 Execution duration: 1398.7829174995422s
 
+Experiment: runs/movielens-1m_ncf_experiment_16
+Seed: 2813100367
+Epoch: 12
+Checkpoint saved to: runs/movielens-1m_ncf_experiment_16/checkpoint.pth
+Train duration: 1429.3970093727112s
+RMSE: 0.8008
+precision @ 10: 0.9302
+recall @ 10: 0.7143
+HR @ 10: 0.9911
+NDCG @ 10: 0.9576
+Test duration: 5.520779371261597s
+Execution duration: 1435.8828597068787s
+
