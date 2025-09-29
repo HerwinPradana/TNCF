@@ -200,6 +200,8 @@ class TNCFDOM(nn.Module):
         movie_emb = self.movie_embedding(movies)
 
         dom_emb = self.dom_embedding(doms)
+        # For masking check
+        #dom_emb = torch.zeros_like(self.dom_embedding(doms))
 
         # Concat them
         combined = torch.cat([user_emb, movie_emb, dom_emb], dim=1)

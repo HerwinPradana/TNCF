@@ -2,6 +2,7 @@ import torch
 from sklearn.metrics import mean_squared_error
 from collections import defaultdict
 import math
+from time import time
 
 def calculate_precision_recall(user_ratings, k, threshold):
     user_ratings.sort(key=lambda x: x[0], reverse=True)
@@ -43,6 +44,8 @@ def calculate_ndcg(user_ratings, k, threshold):
     return dcg / idcg
 
 def test(model, val_loader, k):
+    test_start_time = time()
+
     y_pred = []
     y_true = []
     user_ratings_comparison = defaultdict(list)
@@ -105,3 +108,8 @@ def test(model, val_loader, k):
     print(f"recall @ {k}: {average_recall:.4f}")
     print(f"HR @ {k}: {average_hit_rate:.4f}")
     print(f"NDCG @ {k}: {average_ndcg:.4f}")
+
+    test_end_time = time()
+    test_duration = test_end_time - test_start_time
+    print(f"Test duration: {test_duration}s")
+

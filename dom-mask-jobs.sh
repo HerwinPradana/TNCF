@@ -1,0 +1,15 @@
+python main.py --model=tncf-dom --dataset=movielens-1m --k=10 --checkpoint=1 --seed=1781946747
+python main.py --model=tncf-dom --dataset=movielens-1m --k=10 --checkpoint=2 --seed=1768632404
+python main.py --model=tncf-dom --dataset=movielens-1m --k=10 --checkpoint=3 --seed=1393728296
+python main.py --model=tncf-dom --dataset=movielens-1m --k=10 --checkpoint=4 --seed=941002731
+python main.py --model=tncf-dom --dataset=movielens-1m --k=10 --checkpoint=5 --seed=3416172510
+python main.py --model=tncf-dom --dataset=movielens-1m --k=10 --checkpoint=6 --seed=1193304368
+python main.py --model=tncf-dom --dataset=movielens-1m --k=10 --checkpoint=7 --seed=158143349
+python main.py --model=tncf-dom --dataset=movielens-1m --k=10 --checkpoint=8 --seed=4246181045
+python main.py --model=tncf-dom --dataset=movielens-1m --k=10 --checkpoint=9 --seed=1305798914
+python main.py --model=tncf-dom --dataset=movielens-1m --k=10 --checkpoint=10 --seed=1675624802
+python main.py --model=tncf-dom --dataset=movielens-1m --k=10 --checkpoint=11 --seed=4216059622
+python main.py --model=tncf-dom --dataset=movielens-1m --k=10 --checkpoint=12 --seed=3997804884
+python main.py --model=tncf-dom --dataset=movielens-1m --k=10 --checkpoint=13 --seed=1126738800
+python main.py --model=tncf-dom --dataset=movielens-1m --k=10 --checkpoint=14 --seed=3171897318
+python main.py --model=tncf-dom --dataset=movielens-1m --k=10 --checkpoint=15 --seed=1725792057

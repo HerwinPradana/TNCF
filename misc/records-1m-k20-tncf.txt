@@ -1,0 +1,150 @@
+Seed: 1465490449
+Checkpoint loaded: runs/movielens-1m-temporal_tncf_experiment_1/checkpoint.pth
+RMSE: 0.7934
+precision @ 20: 0.9158
+recall @ 20: 0.8428
+HR @ 20: 0.9911
+NDCG @ 20: 0.9618
+Test duration: 7.382154941558838s
+Execution duration: 8.708940744400024s
+
+Seed: 1410174697
+Checkpoint loaded: runs/movielens-1m-temporal_tncf_experiment_2/checkpoint.pth
+RMSE: 0.7999
+precision @ 20: 0.9175
+recall @ 20: 0.8380
+HR @ 20: 0.9911
+NDCG @ 20: 0.9618
+Test duration: 8.42779541015625s
+Execution duration: 9.74930191040039s
+
+Seed: 2498241548
+Checkpoint loaded: runs/movielens-1m-temporal_tncf_experiment_3/checkpoint.pth
+RMSE: 0.7966
+precision @ 20: 0.9178
+recall @ 20: 0.8383
+HR @ 20: 0.9911
+NDCG @ 20: 0.9626
+Test duration: 6.314363241195679s
+Execution duration: 7.560767889022827s
+
+Seed: 2919656546
+Checkpoint loaded: runs/movielens-1m-temporal_tncf_experiment_4/checkpoint.pth
+RMSE: 0.7920
+precision @ 20: 0.9185
+recall @ 20: 0.8395
+HR @ 20: 0.9911
+NDCG @ 20: 0.9621
+Test duration: 6.550210952758789s
+Execution duration: 7.803133487701416s
+
+Seed: 3948443782
+Checkpoint loaded: runs/movielens-1m-temporal_tncf_experiment_5/checkpoint.pth
+RMSE: 0.7912
+precision @ 20: 0.9183
+recall @ 20: 0.8356
+HR @ 20: 0.9911
+NDCG @ 20: 0.9614
+Test duration: 6.354579448699951s
+Execution duration: 7.603784084320068s
+
+Seed: 3168568420
+Checkpoint loaded: runs/movielens-1m-temporal_tncf_experiment_6/checkpoint.pth
+RMSE: 0.8019
+precision @ 20: 0.9162
+recall @ 20: 0.8450
+HR @ 20: 0.9911
+NDCG @ 20: 0.9615
+Test duration: 6.532416105270386s
+Execution duration: 7.780665636062622s
+
+Seed: 3464419266
+Checkpoint loaded: runs/movielens-1m-temporal_tncf_experiment_7/checkpoint.pth
+RMSE: 0.7968
+precision @ 20: 0.9146
+recall @ 20: 0.8492
+HR @ 20: 0.9911
+NDCG @ 20: 0.9619
+Test duration: 6.494703769683838s
+Execution duration: 7.72489857673645s
+
+Seed: 1493194197
+Checkpoint loaded: runs/movielens-1m-temporal_tncf_experiment_8/checkpoint.pth
+RMSE: 0.8008
+precision @ 20: 0.9158
+recall @ 20: 0.8352
+HR @ 20: 0.9911
+NDCG @ 20: 0.9617
+Test duration: 6.572180271148682s
+Execution duration: 7.8033764362335205s
+
+Seed: 2837869296
+Checkpoint loaded: runs/movielens-1m-temporal_tncf_experiment_9/checkpoint.pth
+RMSE: 0.8076
+precision @ 20: 0.9173
+recall @ 20: 0.8308
+HR @ 20: 0.9911
+NDCG @ 20: 0.9612
+Test duration: 6.396711349487305s
+Execution duration: 7.633092403411865s
+
+Seed: 1023382043
+Checkpoint loaded: runs/movielens-1m-temporal_tncf_experiment_10/checkpoint.pth
+RMSE: 0.7949
+precision @ 20: 0.9176
+recall @ 20: 0.8348
+HR @ 20: 0.9911
+NDCG @ 20: 0.9620
+Test duration: 6.434762239456177s
+Execution duration: 7.681670904159546s
+
+Seed: 1896107548
+Checkpoint loaded: runs/movielens-1m-temporal_tncf_experiment_11/checkpoint.pth
+RMSE: 0.8001
+precision @ 20: 0.9187
+recall @ 20: 0.8326
+HR @ 20: 0.9911
+NDCG @ 20: 0.9612
+Test duration: 6.297745227813721s
+Execution duration: 7.5300352573394775s
+
+Seed: 1464915949
+Checkpoint loaded: runs/movielens-1m-temporal_tncf_experiment_12/checkpoint.pth
+RMSE: 0.7964
+precision @ 20: 0.9175
+recall @ 20: 0.8377
+HR @ 20: 0.9911
+NDCG @ 20: 0.9611
+Test duration: 6.4300572872161865s
+Execution duration: 7.653914928436279s
+
+Seed: 245240108
+Checkpoint loaded: runs/movielens-1m-temporal_tncf_experiment_13/checkpoint.pth
+RMSE: 0.7933
+precision @ 20: 0.9177
+recall @ 20: 0.8364
+HR @ 20: 0.9911
+NDCG @ 20: 0.9615
+Test duration: 6.429985761642456s
+Execution duration: 7.686635732650757s
+
+Seed: 1053054778
+Checkpoint loaded: runs/movielens-1m-temporal_tncf_experiment_14/checkpoint.pth
+RMSE: 0.8032
+precision @ 20: 0.9144
+recall @ 20: 0.8414
+HR @ 20: 0.9911
+NDCG @ 20: 0.9611
+Test duration: 6.547179698944092s
+Execution duration: 7.79578971862793s
+
+Seed: 760734038
+Checkpoint loaded: runs/movielens-1m-temporal_tncf_experiment_15/checkpoint.pth
+RMSE: 0.7936
+precision @ 20: 0.9163
+recall @ 20: 0.8402
+HR @ 20: 0.9911
+NDCG @ 20: 0.9614
+Test duration: 6.38129448890686s
+Execution duration: 7.628957509994507s
+

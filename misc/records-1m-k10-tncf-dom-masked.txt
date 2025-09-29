@@ -1,0 +1,149 @@
+Seed: 1781946747
+Checkpoint loaded: runs/movielens-1m-temporal_tncf-dom_experiment_1/checkpoint.pth
+RMSE: 4.7829
+precision @ 10: 0.8876
+recall @ 10: 0.7649
+HR @ 10: 0.9911
+NDCG @ 10: 0.9320
+Test duration: 6.267296552658081s
+Execution duration: 7.5872344970703125s
+
+Seed: 1768632404
+Checkpoint loaded: runs/movielens-1m-temporal_tncf-dom_experiment_2/checkpoint.pth
+RMSE: 1.9401
+precision @ 10: 0.9044
+recall @ 10: 0.7673
+HR @ 10: 0.9911
+NDCG @ 10: 0.9538
+Test duration: 7.228506326675415s
+Execution duration: 8.48872423171997s
+
+Seed: 1393728296
+Checkpoint loaded: runs/movielens-1m-temporal_tncf-dom_experiment_3/checkpoint.pth
+RMSE: 2.7145
+precision @ 10: 0.8984
+recall @ 10: 0.7669
+HR @ 10: 0.9911
+NDCG @ 10: 0.9460
+Test duration: 7.532457590103149s
+Execution duration: 8.93502402305603s
+
+Seed: 941002731
+Checkpoint loaded: runs/movielens-1m-temporal_tncf-dom_experiment_4/checkpoint.pth
+RMSE: 3.5262
+precision @ 10: 0.8981
+recall @ 10: 0.7677
+HR @ 10: 0.9911
+NDCG @ 10: 0.9468
+Test duration: 7.595730543136597s
+Execution duration: 8.93686556816101s
+
+Seed: 3416172510
+Checkpoint loaded: runs/movielens-1m-temporal_tncf-dom_experiment_5/checkpoint.pth
+RMSE: 1.2195
+precision @ 10: 0.9089
+recall @ 10: 0.7620
+HR @ 10: 0.9911
+NDCG @ 10: 0.9542
+Test duration: 7.603929042816162s
+Execution duration: 8.942945718765259s
+
+Seed: 1193304368
+Checkpoint loaded: runs/movielens-1m-temporal_tncf-dom_experiment_6/checkpoint.pth
+RMSE: 2.7835
+precision @ 10: 0.9030
+recall @ 10: 0.7683
+HR @ 10: 0.9911
+NDCG @ 10: 0.9516
+Test duration: 7.5090577602386475s
+Execution duration: 8.868146181106567s
+
+Seed: 158143349
+Checkpoint loaded: runs/movielens-1m-temporal_tncf-dom_experiment_7/checkpoint.pth
+RMSE: 2.5479
+precision @ 10: 0.8988
+recall @ 10: 0.7677
+HR @ 10: 0.9911
+NDCG @ 10: 0.9466
+Test duration: 7.3236424922943115s
+Execution duration: 8.69094705581665s
+
+Seed: 4246181045
+Checkpoint loaded: runs/movielens-1m-temporal_tncf-dom_experiment_8/checkpoint.pth
+RMSE: 2.1917
+precision @ 10: 0.9057
+recall @ 10: 0.7668
+HR @ 10: 0.9911
+NDCG @ 10: 0.9532
+Test duration: 7.563003301620483s
+Execution duration: 8.895003080368042s
+
+Seed: 1305798914
+Checkpoint loaded: runs/movielens-1m-temporal_tncf-dom_experiment_9/checkpoint.pth
+RMSE: 3.4842
+precision @ 10: 0.8958
+recall @ 10: 0.7687
+HR @ 10: 0.9911
+NDCG @ 10: 0.9465
+Test duration: 7.5383429527282715s
+Execution duration: 8.901360988616943s
+
+Seed: 1675624802
+Checkpoint loaded: runs/movielens-1m-temporal_tncf-dom_experiment_10/checkpoint.pth
+RMSE: 1.5550
+precision @ 10: 0.9103
+recall @ 10: 0.7577
+HR @ 10: 0.9911
+NDCG @ 10: 0.9539
+Test duration: 7.599076509475708s
+Execution duration: 8.96703290939331s
+
+Seed: 4216059622
+Checkpoint loaded: runs/movielens-1m-temporal_tncf-dom_experiment_11/checkpoint.pth
+RMSE: 2.9260
+precision @ 10: 0.8999
+recall @ 10: 0.7671
+HR @ 10: 0.9911
+NDCG @ 10: 0.9485
+Test duration: 7.71295690536499s
+Execution duration: 9.067366123199463s
+
+Seed: 3997804884
+Checkpoint loaded: runs/movielens-1m-temporal_tncf-dom_experiment_12/checkpoint.pth
+RMSE: 4.1698
+precision @ 10: 0.8965
+recall @ 10: 0.7687
+HR @ 10: 0.9911
+NDCG @ 10: 0.9470
+Test duration: 7.437092065811157s
+Execution duration: 8.811433792114258s
+
+Seed: 1126738800
+Checkpoint loaded: runs/movielens-1m-temporal_tncf-dom_experiment_13/checkpoint.pth
+RMSE: 5.5033
+precision @ 10: 0.8877
+recall @ 10: 0.7654
+HR @ 10: 0.9911
+NDCG @ 10: 0.9353
+Test duration: 6.600831985473633s
+Execution duration: 7.93733024597168s
+
+Seed: 3171897318
+Checkpoint loaded: runs/movielens-1m-temporal_tncf-dom_experiment_14/checkpoint.pth
+RMSE: 1.7210
+precision @ 10: 0.9065
+recall @ 10: 0.7651
+HR @ 10: 0.9911
+NDCG @ 10: 0.9535
+Test duration: 7.6001081466674805s
+Execution duration: 8.938395738601685s
+
+Seed: 1725792057
+Checkpoint loaded: runs/movielens-1m-temporal_tncf-dom_experiment_15/checkpoint.pth
+RMSE: 2.2084
+precision @ 10: 0.9029
+recall @ 10: 0.7678
+HR @ 10: 0.9911
+NDCG @ 10: 0.9524
+Test duration: 7.37931227684021s
+Execution duration: 8.737982749938965s

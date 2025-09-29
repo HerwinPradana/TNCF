@@ -14,6 +14,7 @@ class Config():
         parser.add_argument("--dataset", type=str, default="movielens-100k", help="movielens-100k, movielens-1m, foursquare-tokyo (default is movielens-100k)")
         parser.add_argument("--k", type=int, default=10, help="@k for testing (default is 10)")
         parser.add_argument("--seed", type=int, help="seed override")
+        parser.add_argument("--checkpoint", type=int, help="experiment number which checkpoint you want to load")
 
         self.args = parser.parse_args()
 
@@ -52,6 +53,8 @@ class Config():
 
         self.k = self.args.k
         self.seed = self.args.seed if self.args.seed is not None else random.randint(0, 2**32 - 1)
+
+        self.checkpoint = f"runs/{self.dataset().name}_{model}_experiment_{self.args.checkpoint}/checkpoint.pth" if self.args.checkpoint is not None else None
 
         random.seed(self.seed)
         np.random.seed(self.seed)
